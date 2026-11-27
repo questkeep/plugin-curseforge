@@ -1,10 +1,10 @@
 [package]
-name = "my-plugin"
-description = "A Questkeep store plugin"
+name = "curseforge"
+description = "Lists your CurseForge Minecraft instances (modpacks and custom profiles), one game per instance, with their icons and running time, and starts them through the CurseForge app."
 version = "0.1.0"
 edition = "2024"
 license = "MIT"
-repository = "https://github.com/OWNER/my-plugin"
+repository = "https://github.com/questkeep/plugin-curseforge"
 publish = false
 
 [lib]
