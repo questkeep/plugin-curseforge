@@ -228,7 +228,7 @@ export_provider!(CurseForgeStore);
 
 #[cfg(test)]
 mod tests {
-    use questkeep_plugin_sdk::model::AddGameTarget;
+    use questkeep_plugin_sdk::model::{AddGameSection, AddGameTarget};
 
     use super::*;
 
@@ -257,6 +257,11 @@ mod tests {
         assert_eq!(store.metadata("f92bec02"), Ok(None));
         let options = store.add_game_options();
         assert_eq!(options.len(), 1);
+        assert_eq!(
+            options[0].section,
+            AddGameSection::Add,
+            "no shop, no product keys"
+        );
         assert_eq!(
             options[0].opens,
             AddGameTarget::Browser {

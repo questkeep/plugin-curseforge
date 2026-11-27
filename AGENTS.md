@@ -62,9 +62,10 @@ Never invoke `python` in scripts: on stock Windows it is a Microsoft Store stub 
   new ones and loses their playtime, categories and launch profiles.
 - Paths reported to Questkeep are paths below `/host` (`/host/c/Users/...`), never with a `..`
   part (it is not translated). Paths read from the app's files go through `host_path`.
-- **Add game menu:** the options are `add` entries (the section every SDK up to the pinned commit
-  knows). Questkeep 0.8.0 also gets "Buy from" and "Activate on" sections (`AddGameOption::buy`,
-  `::activate`, see `docs/superpowers/specs/2026-11-27-title-bar-menu-design.md` in Questkeep);
+- **Add game menu:** the options are `add` entries ("Add" submenu, quick access ids
+  `add:curseforge/<option>`). The pinned SDK also has "Buy from" and "Activate on" sections
+  (`AddGameOption::buy`, `::activate`, see `docs/superpowers/specs/2026-11-27-title-bar-menu-design.md`
+  in Questkeep);
   CurseForge sells nothing and has no product keys, so the plugin needs neither. Option ids
   (`new-profile`, `browse-modpacks`) are stored in users' quick-access settings: never rename them.
 - **Toolchain pins:** `mise.toml` pins exact versions; `.github/workflows/update-toolchain.yml`
