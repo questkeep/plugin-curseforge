@@ -1,39 +1,58 @@
 # CurseForge
 
-Lists your CurseForge Minecraft instances (modpacks and custom profiles), one game per instance, with their icons and running time, and starts them through the CurseForge app.
+Lists your [CurseForge](https://www.curseforge.com/download/app) Minecraft instances (modpacks and
+custom profiles) in [Questkeep](https://github.com/questkeep/questkeep), one game per instance, and
+starts them through the CurseForge app.
 
-A [Questkeep](https://github.com/questkeep/questkeep) plugin: store.
+A Questkeep plugin: store. Needs Questkeep 0.8.0 or newer.
+
+## What it does
+
+- **Games:** every Minecraft instance in CurseForge's Minecraft folder, with its name, folder,
+  running time and last played date (the app's own playtime is merged with Questkeep's).
+- **Play:** Questkeep opens the app's launch link for the instance
+  (`curseforge://launch-game?instanceId=…&gameId=432`, the same link the app's "Create Desktop
+  Shortcut" writes), so CurseForge starts Minecraft with your account and settings. The session is
+  the running Java process.
+- **Details** from the instance itself, no web access needed: the modpack's authors, categories,
+  loader and Minecraft version, links (CurseForge page, issues, wiki), and its image on CurseForge
+  (or the image you gave a custom profile) as icon.
+- **Add game menu:** **New CurseForge profile** opens the app (Minecraft, Create Custom Profile);
+  **Modpack from CurseForge** opens the modpacks on curseforge.com, whose Install button hands the
+  pack to the app. Either way Questkeep watches for the new instance and adds it by itself.
+- **Open launcher** starts CurseForge, and **Close launcher after playing** can close it again
+  (Windows).
+
+Where it looks: the Minecraft folder set in CurseForge's settings (read from the app's
+`storage.json`), else `~/curseforge/minecraft` (or `~/Documents/curseforge/minecraft`).
+
+### Permissions
+
+- `filesystem: "read"` and `registry: "read"`: to find the app, its settings and the instance
+  folders (read-only).
+- No web hosts: CurseForge's API needs a key, so everything comes from files on your PC. (Images are
+  loaded by Questkeep from CurseForge's CDN.)
+- `launcher.processNames: ["CurseForge.exe"]`: to close the app after playing, when you ask for it.
 
 ## Install
 
 - **From the plugin browser** (once the plugin is listed in the registry): Questkeep, Settings,
   Plugins, Browse plugins…, search for "CurseForge", Install.
 - **From a zip:** download `curseforge-<version>.zip` from the
-  [releases](https://github.com/questkeep/plugin-curseforge/releases), then Settings, Plugins, "Install from file…".
-
-## The store
-
-The store lists the sample games of `games.json` (replace them with what your store really reads).
-It asks for one folder, the **Games folder** (`permissions.folders` in `plugin.json`): choose it in
-Settings, Plugins, CurseForge, Folders. Questkeep gives the plugin read-only access to that folder only. (Stores can ask for more: every file or
-the registry read-only, the launcher's program names, a sign-in window. See the
-[plugin docs](https://github.com/questkeep/questkeep/blob/main/docs/PLUGINS.md); those need Questkeep 0.7.0.)
-A game is listed as installed when its executable is in the folder (for the samples:
-`Sample Adventure/adventure.exe`), and as owned otherwise.
+  [releases](https://github.com/questkeep/plugin-curseforge/releases), then Settings, Plugins,
+  "Install from file…".
 
 ## Develop
 
-Needs [Node.js](https://nodejs.org) 26 or newer.
-The store also needs [Rust](https://rustup.rs) and `rustup target add wasm32-wasip2`.
+Needs [Node.js](https://nodejs.org) 26 or newer, [Rust](https://rustup.rs) and
+`rustup target add wasm32-wasip2` (or just `mise install`).
 
 - `npm run build` writes `provider.wasm` next to `plugin.json`.
 - In Questkeep: Settings, Plugins, **Install from folder…**, choose this folder, and turn on
-  **Reload on change** in the plugin's row. Saving a change reloads the plugin without restarting.
-- For the store, build again after each change (`npm run build`): Questkeep reloads when the folder
-  changes.
-- `npm test` runs the checks of the release tooling and the manifest rules.
-  `node scripts/pack.mjs` writes `dist/<id>-<version>.zip`, exactly what a release contains.
-- `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings` and `cargo test` check the Rust code.
+  **Reload on change** in the plugin's row; build again after each change.
+- `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings` and `cargo test` check the Rust
+  code; `npm test` the release tooling and the manifest rules. `node scripts/pack.mjs` writes
+  `dist/curseforge-<version>.zip`, exactly what a release contains.
 
 More in [`AGENTS.md`](AGENTS.md).
 
@@ -46,4 +65,5 @@ See [`docs/RELEASING.md`](docs/RELEASING.md), which also covers listing the plug
 
 ## License
 
-MIT, see [`LICENSE`](LICENSE) and [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+MIT, see [`LICENSE`](LICENSE) and [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). This plugin
+is not affiliated with or endorsed by CurseForge or Overwolf.

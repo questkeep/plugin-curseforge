@@ -1,6 +1,6 @@
 [package]
 name = "curseforge"
-description = "Lists your CurseForge Minecraft instances (modpacks and custom profiles), one game per instance, with their icons and running time, and starts them through the CurseForge app."
+description = "Questkeep store plugin: lists the CurseForge Minecraft instances, one game per instance"
 version = "0.1.0"
 edition = "2024"
 license = "MIT"
@@ -14,11 +14,13 @@ name = "provider"
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-# The plugin SDK is part of the Questkeep repository and pinned to a release tag. To move to a
-# newer SDK, change the tag to the Questkeep release you target, run `cargo update -p
+# The plugin SDK is part of the Questkeep repository. It is pinned to the commit of Questkeep's
+# main branch that the plugin is built against (released in Questkeep 0.8.0); move it to the
+# v0.8.0 tag once that exists. To move to a newer SDK, change the pin, run `cargo update -p
 # questkeep-plugin-sdk` and raise `registry/min-app` to that Questkeep version when you use
 # something new in it.
-questkeep-plugin-sdk = { git = "https://github.com/questkeep/questkeep", tag = "v0.6.0" }
+questkeep-plugin-sdk = { git = "https://github.com/questkeep/questkeep", rev = "85a3e44201ed61a2339d2448f5fd47e3a13bc537" }
+chrono = { version = "0.4", default-features = false, features = ["std"] }
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 

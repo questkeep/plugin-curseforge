@@ -20,27 +20,61 @@ Never invoke `python` in scripts: on stock Windows it is a Microsoft Store stub 
 
 ## Layout
 
-- `plugin.json`: the manifest. `scripts/manifest.mjs` checks it with the plugin host's rules (the
-  rule list and the Questkeep source files they come from are at its top); `pack` and `npm test` run
-  that check. `icon.svg`: the plugin's icon (Settings > Plugins and the registry listing).
-- `src/lib.rs`: the `Provider` (id, name, scans, metadata). `src/games.rs`: parsing and path rules,
-  no SDK types, unit-tested natively. `games.json`: the sample catalogue, compiled in.
-  `store-icon.svg`: the one-colour (`currentColor`) icon compiled in as `icon_svg()`.
-  `Cargo.toml`: the SDK is a git dependency pinned to a Questkeep release tag (how to bump it, and
-  how to build against a local Questkeep checkout, is explained there).
+- `src/lib.rs`: the `Provider` (finding CurseForge through the SDK: `known_folder`, the "Apps"
+  list; scan, metadata, images, add-game options, launcher).
+- `src/detect.rs`: where CurseForge is on Windows, Linux and macOS (program, settings folder with
+  `storage.json`, the Minecraft folder it names or the defaults); pure logic over the paths the SDK
+  gives, tested natively.
+- `src/instances.rs`: reading `Instances/*/minecraftinstance.json`, the launch link
+  (`curseforge://launch-game?instanceId=<guid>&gameId=432`), images, metadata, category names
+  (from the app's `elerium-api-query-cache.json`, else a built-in list); no SDK calls, tested
+  natively against real folders.
+- `plugin.json`: manifest and permissions (`filesystem: "read"`, `registry: "read"`, no web hosts,
+  `launcher.processNames: ["CurseForge.exe"]` for "Close launcher after playing").
+  `scripts/manifest.mjs` checks it with the plugin host's rules. `icon.svg`: the plugin's icon
+  (Settings > Plugins and the registry listing); `store-icon.svg`: the one-colour (`currentColor`)
+  icon compiled in as `icon_svg()`. Both are drawn for this plugin (not CurseForge's logo: it has no
+  free license).
+- `Cargo.toml`: the SDK is a git dependency pinned to a Questkeep commit (how to bump it, and how
+  to build against a local Questkeep checkout, is explained there).
 - `registry/meta.json` and `registry/min-app`: the registry listing and the lowest Questkeep
   version that runs the plugin. `scripts/`: `pack.mjs`, `manifest.mjs`, `zip.mjs`, `release/`
   (changesets, registry entry). `docs/RELEASING.md` describes the release.
 
+## How CurseForge works (what the plugin relies on)
+
+- Settings in `storage.json` (`%APPDATA%\CurseForge`, `~/.config/CurseForge`,
+  `~/Library/Application Support/CurseForge`): `minecraft-settings` is a JSON text with
+  `minecraftRoot` (default `~/curseforge/minecraft`).
+- `<root>/Instances/<folder>/minecraftinstance.json`: `guid` (the instance id), `name`,
+  `gameTypeID` (432), `lastPlayed` (ISO date, `0001-01-01T00:00:00` for never), `timePlayed`
+  (**milliseconds**: the app shows it with `timeInMs` and adds session run times in ms),
+  `profileImagePath`, `gameVersion`, `baseModLoader.name`, `installedModpack` (authors,
+  `webSiteURL`, `issuesURL`, `wikiURL`, `thumbnailUrl`, `categoryIds`). The file is large
+  (every installed mod); only these fields are parsed.
+- The app's deep links are parsed in `dist/background/background.js` of its `app.asar`:
+  `launch-game` takes `instanceId` (the instance's `guid`, mapped as `id: e.guid`) and `gameId`;
+  `createShortcut` writes exactly that link.
+
 ## Conventions
 
+- **Game ids are the instances' `guid`s.** Never change them: a change turns existing games into
+  new ones and loses their playtime, categories and launch profiles.
+- Paths reported to Questkeep are paths below `/host` (`/host/c/Users/...`), never with a `..`
+  part (it is not translated). Paths read from the app's files go through `host_path`.
+- **Add game menu:** the options are `add` entries (the section every SDK up to the pinned commit
+  knows). Questkeep 0.8.0 also gets "Buy from" and "Activate on" sections (`AddGameOption::buy`,
+  `::activate`, see `docs/superpowers/specs/2026-11-27-title-bar-menu-design.md` in Questkeep);
+  CurseForge sells nothing and has no product keys, so the plugin needs neither. Option ids
+  (`new-profile`, `browse-modpacks`) are stored in users' quick-access settings: never rename them.
+- **Toolchain pins:** `mise.toml` pins exact versions; `.github/workflows/update-toolchain.yml`
+  (calls `questkeep/workflows`) lists every pinned tool in its `tools` input with a version label.
+  **When you add or remove a tool in `mise.toml`, update that list in the same change.**
+- No `unwrap()`/`expect()` outside tests.
 - Conventional Commits. Every user-visible change adds a changeset; docs/CI-only changes do not.
-- The plugin `id` never changes (it is the plugin's identity). Raise `registry/min-app` when you use
-  something only newer Questkeep versions have: `permissions.folders`, `filesystem`, `registry`,
-  `launcher` and `login` need 0.7.0 (older apps ignore them).
-- Declare the minimum permissions. A store that reads everything (`filesystem`, `registry`) is
-  reviewed hardest on its web hosts (`permissions.http`, `login.domains`): no wildcards, only the
-  store's own hosts. Tokens go to the SDK's `secrets` module, never to `/data`. See
-  [PLUGINS.md](https://github.com/questkeep/questkeep/blob/main/docs/PLUGINS.md) and the wiki's [Plugin Manifest Reference](https://github.com/questkeep/questkeep/wiki/Plugin-Manifest-Reference).
-- Never commit `dist/`.
-- Never commit `provider.wasm` or `target/`: they are build output.
+- The plugin `id` never changes. The plugin needs Questkeep 0.8.0 (`registry/min-app`): the add-game
+  options that open the launcher or a web page are new there.
+- Declare the minimum permissions: no web hosts. See
+  [PLUGINS.md](https://github.com/questkeep/questkeep/blob/main/docs/PLUGINS.md) and the wiki's
+  [Plugin Manifest Reference](https://github.com/questkeep/questkeep/wiki/Plugin-Manifest-Reference).
+- Never commit `provider.wasm`, `dist/` or `target/`: they are build output.

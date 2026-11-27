@@ -2,7 +2,7 @@
   "id": "curseforge",
   "name": "CurseForge",
   "version": "0.1.0",
-  "description": "Lists your CurseForge Minecraft instances (modpacks and custom profiles), one game per instance, with their icons and running time, and starts them through the CurseForge app.",
+  "description": "Lists your CurseForge Minecraft instances (modpacks and custom profiles), one game per instance, with their icons, authors, categories and running time, and starts them through the CurseForge app.",
   "author": "Questkeep",
   "icon": "icon.svg",
   "apiVersion": 1,
@@ -12,15 +12,11 @@
     }
   ],
   "permissions": {
-    "folders": [
-      {
-        "key": "games",
-        "label": "Games folder",
-        "hint": "The folder that holds your games, one folder per game. Questkeep gives the plugin read-only access to it.",
-        "as": "/games",
-        "default": "~/Games"
-      }
-    ],
-    "http": []
+    "filesystem": "read",
+    "registry": "read",
+    "http": [],
+    "launcher": {
+      "processNames": ["CurseForge.exe"]
+    }
   }
 }
