@@ -194,12 +194,7 @@ impl Provider for CurseForgeStore {
     }
 
     fn scan_installed(&self) -> Result<Vec<ImportedGame>, ProviderError> {
-        let windows = platform() == Platform::Windows;
-        let games: Vec<ImportedGame> = self
-            .instances()?
-            .iter()
-            .map(|i| i.to_game(windows))
-            .collect();
+        let games: Vec<ImportedGame> = self.instances()?.iter().map(Instance::to_game).collect();
         log::info(format!("found {} CurseForge instances", games.len()));
         Ok(games)
     }

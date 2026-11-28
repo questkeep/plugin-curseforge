@@ -260,19 +260,21 @@ impl Instance {
         }
     }
 
-    /// The play action: the app's launch link, tracked by Minecraft's Java process.
-    pub fn play_action(&self, windows: bool) -> PlayAction {
+    /// The play action: the app's launch link, tracked by the process that runs in the instance
+    /// folder or names it (`--gameDir`). The app starts Minecraft's Java there; matching
+    /// `javaw.exe` by name would count any Java program.
+    pub fn play_action(&self) -> PlayAction {
         PlayAction {
-            tracking: TrackingMode::Name,
-            tracking_path: Some(if windows { "javaw.exe" } else { "java" }.into()),
+            tracking: TrackingMode::CommandLine,
+            tracking_path: Some(self.dir.clone()),
             ..PlayAction::uri(launch_url(&self.file.guid))
         }
     }
 
-    pub fn to_game(&self, windows: bool) -> ImportedGame {
+    pub fn to_game(&self) -> ImportedGame {
         ImportedGame {
             install_dir: Some(self.dir.clone()),
-            play_action: Some(self.play_action(windows)),
+            play_action: Some(self.play_action()),
             playtime_seconds: self.file.time_played.map(|ms| ms / 1000).filter(|&s| s > 0),
             last_played: self.file.last_played.as_deref().and_then(parse_date),
             ..ImportedGame::installed(self.file.guid.clone(), self.name())
@@ -470,7 +472,7 @@ mod tests {
                 .is_empty()
         );
 
-        let game = found[0].to_game(true);
+        let game = found[0].to_game();
         assert_eq!(game.source_game_id, "f92bec02-7539-421d-82c4-aa3f826bd593");
         assert_eq!(
             game.install_dir,
@@ -490,16 +492,19 @@ mod tests {
             action.target,
             "curseforge://launch-game?instanceId=f92bec02-7539-421d-82c4-aa3f826bd593&gameId=432"
         );
-        assert_eq!(action.tracking, TrackingMode::Name);
-        assert_eq!(action.tracking_path.as_deref(), Some("javaw.exe"));
+        assert_eq!(action.tracking, TrackingMode::CommandLine);
+        assert_eq!(
+            action.tracking_path, game.install_dir,
+            "the instance folder"
+        );
 
-        let custom = found[1].to_game(false);
+        let custom = found[1].to_game();
         assert_eq!(custom.name, "Custom", "the folder name stands in");
         assert_eq!(custom.playtime_seconds, None);
         assert_eq!(custom.last_played, None, "0001-01-01 is never");
         assert_eq!(
             custom.play_action.unwrap().tracking_path.as_deref(),
-            Some("java")
+            Some(format!("{}/Instances/Custom", t.0).as_str())
         );
         assert!(found[1].metadata(&HashMap::new()).is_none());
         assert!(found[1].image_urls().is_empty());

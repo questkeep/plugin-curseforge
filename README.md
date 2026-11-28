@@ -13,7 +13,8 @@ A Questkeep plugin: store. Needs Questkeep 0.8.0 or newer.
 - **Play:** Questkeep opens the app's launch link for the instance
   (`curseforge://launch-game?instanceId=…&gameId=432`, the same link the app's "Create Desktop
   Shortcut" writes), so CurseForge starts Minecraft with your account and settings. The session is
-  the running Java process.
+  the Java process that runs in the instance's folder, so other Java programs (or a second
+  instance) don't count.
 - **Details** from the instance itself, no web access needed: the modpack's authors, categories,
   loader and Minecraft version, links (CurseForge page, issues, wiki), and its image on CurseForge
   (or the image you gave a custom profile) as icon.

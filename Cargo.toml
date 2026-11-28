@@ -19,7 +19,7 @@ crate-type = ["cdylib", "rlib"]
 # v0.8.0 tag once that exists. To move to a newer SDK, change the pin, run `cargo update -p
 # questkeep-plugin-sdk` and raise `registry/min-app` to that Questkeep version when you use
 # something new in it.
-questkeep-plugin-sdk = { git = "https://github.com/questkeep/questkeep", rev = "a42200ddfc796d5f3786aa087fbf21ebdd34917e" }
+questkeep-plugin-sdk = { git = "https://github.com/questkeep/questkeep", rev = "83606e88bf80d6911f798cecbc69ef7732cca6b8" }
 chrono = { version = "0.4", default-features = false, features = ["std"] }
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
