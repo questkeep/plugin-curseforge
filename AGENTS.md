@@ -35,7 +35,7 @@ Never invoke `python` in scripts: on stock Windows it is a Microsoft Store stub 
   (Settings > Plugins and the registry listing); `store-icon.svg`: the one-colour (`currentColor`)
   icon compiled in as `icon_svg()`. Both are drawn for this plugin (not CurseForge's logo: it has no
   free license).
-- `Cargo.toml`: the SDK is a git dependency pinned to a Questkeep commit (how to bump it, and how
+- `Cargo.toml`: the SDK is a git dependency pinned to a Questkeep release tag (how to bump it, and how
   to build against a local Questkeep checkout, is explained there).
 - `registry/meta.json` and `registry/min-app`: the registry listing and the lowest Questkeep
   version that runs the plugin. `scripts/`: `pack.mjs`, `manifest.mjs`, `zip.mjs`, `release/`

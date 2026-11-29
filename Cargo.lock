@@ -268,8 +268,8 @@ dependencies = [
 
 [[package]]
 name = "questkeep-plugin-sdk"
-version = "0.7.0"
-source = "git+https://github.com/questkeep/questkeep?rev=83606e88bf80d6911f798cecbc69ef7732cca6b8#83606e88bf80d6911f798cecbc69ef7732cca6b8"
+version = "0.8.0"
+source = "git+https://github.com/questkeep/questkeep?tag=v0.8.0#d10b729435135076dfc3c97d769d7aac2714ce91"
 dependencies = [
  "questkeep-store-model",
  "serde",
@@ -279,8 +279,8 @@ dependencies = [
 
 [[package]]
 name = "questkeep-store-model"
-version = "0.7.0"
-source = "git+https://github.com/questkeep/questkeep?rev=83606e88bf80d6911f798cecbc69ef7732cca6b8#83606e88bf80d6911f798cecbc69ef7732cca6b8"
+version = "0.8.0"
+source = "git+https://github.com/questkeep/questkeep?tag=v0.8.0#d10b729435135076dfc3c97d769d7aac2714ce91"
 dependencies = [
  "chrono",
  "serde",
