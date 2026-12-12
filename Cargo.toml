@@ -1,7 +1,7 @@
 [package]
 name = "curseforge"
 description = "Questkeep store plugin: lists the CurseForge Minecraft instances, one game per instance"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 license = "MIT"
 repository = "https://github.com/questkeep/plugin-curseforge"

@@ -1,7 +1,7 @@
 {
   "id": "curseforge",
   "name": "CurseForge",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Lists your CurseForge Minecraft instances (modpacks and custom profiles), one game per instance, with their icons, authors, categories and running time, and starts them through the CurseForge app.",
   "author": "Questkeep",
   "icon": "icon.svg",
