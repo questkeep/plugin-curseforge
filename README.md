@@ -31,8 +31,9 @@ Where it looks: the Minecraft folder set in CurseForge's settings (read from the
 
 - `filesystem: "read"` and `registry: "read"`: to find the app, its settings and the instance
   folders (read-only).
-- No web hosts: CurseForge's API needs a key, so everything comes from files on your PC. (Images are
-  loaded by Questkeep from CurseForge's CDN.)
+- `http: ["media.forgecdn.net"]`: only for the modpack images, which Questkeep loads from CurseForge's
+  CDN. CurseForge's API needs a key, so everything else comes from files on your PC.
+- `launcher.uriSchemes: ["curseforge"]`: to start an instance through the app's `curseforge://` link.
 - `launcher.processNames: ["CurseForge.exe"]`: to close the app after playing, when you ask for it.
 
 ## Install

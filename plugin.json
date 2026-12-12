@@ -14,9 +14,10 @@
   "permissions": {
     "filesystem": "read",
     "registry": "read",
-    "http": [],
+    "http": ["media.forgecdn.net"],
     "launcher": {
-      "processNames": ["CurseForge.exe"]
+      "processNames": ["CurseForge.exe"],
+      "uriSchemes": ["curseforge"]
     }
   }
 }

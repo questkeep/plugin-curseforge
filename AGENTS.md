@@ -29,8 +29,8 @@ Never invoke `python` in scripts: on stock Windows it is a Microsoft Store stub 
   (`curseforge://launch-game?instanceId=<guid>&gameId=432`), images, metadata, category names
   (from the app's `elerium-api-query-cache.json`, else a built-in list); no SDK calls, tested
   natively against real folders.
-- `plugin.json`: manifest and permissions (`filesystem: "read"`, `registry: "read"`, no web hosts,
-  `launcher.processNames: ["CurseForge.exe"]` for "Close launcher after playing").
+- `plugin.json`: manifest and permissions (`filesystem: "read"`, `registry: "read"`, `http: ["media.forgecdn.net"]` (the image host; the plugin requests nothing itself),
+  `launcher.uriSchemes: ["curseforge"]`, `launcher.processNames: ["CurseForge.exe"]` for "Close launcher after playing").
   `scripts/manifest.mjs` checks it with the plugin host's rules. `icon.svg`: the plugin's icon
   (Settings > Plugins and the registry listing); `store-icon.svg`: the one-colour (`currentColor`)
   icon compiled in as `icon_svg()`. Both are drawn for this plugin (not CurseForge's logo: it has no
@@ -75,7 +75,7 @@ Never invoke `python` in scripts: on stock Windows it is a Microsoft Store stub 
 - Conventional Commits. Every user-visible change adds a changeset; docs/CI-only changes do not.
 - The plugin `id` never changes. The plugin needs Questkeep 0.8.0 (`registry/min-app`): the add-game
   options that open the launcher or a web page are new there.
-- Declare the minimum permissions: no web hosts. See
+- Declare the minimum permissions: the only web host is the image host `media.forgecdn.net` (Questkeep fetches image URLs only from declared hosts); every URI scheme a play/install action opens goes into `launcher.uriSchemes`. See
   [PLUGINS.md](https://github.com/questkeep/questkeep/blob/main/docs/PLUGINS.md) and the wiki's
   [Plugin Manifest Reference](https://github.com/questkeep/questkeep/wiki/Plugin-Manifest-Reference).
 - Never commit `provider.wasm`, `dist/` or `target/`: they are build output.
